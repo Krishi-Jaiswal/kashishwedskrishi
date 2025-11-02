@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kashish Weds Krishi — Forever</title>
+<style>
+  :root{
+    --bg1:#0f172a;
+    --bg2:#3b0d5f;
+    --accent:#ff6b81;
+    --gold:#ffd166;
+    --font-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:var(--font-sans);
+    background: radial-gradient(circle at 10% 10%, rgba(255,107,129,0.08) 0%, transparent 15%),
+                linear-gradient(120deg,var(--bg1),var(--bg2));
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .stage{
+    width:100%;
+    max-width:980px;
+    border-radius:20px;
+    padding:36px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    box-shadow:0 10px 40px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+    position:relative;
+    overflow:hidden;
+    backdrop-filter:blur(6px) saturate(120%);
+  }
+  .heart{
+    position:absolute;
+    width:18px;height:18px;
+    transform:translate(-50%,-50%) rotate(45deg);
+    background:var(--accent);
+    left:50%;top:50%;
+    opacity:0.9;
+    border-radius:4px 0 0 4px;
+    animation:floatUp 8s linear infinite;
+  }
+  .heart::before,.heart::after{
+    content:"";
+    position:absolute;
+    width:18px;height:18px;
+    background:var(--accent);
+    border-radius:50%;
+    top:-9px;left:0;
+  }
+  .heart::after{left:9px;top:0;transform:rotate(-90deg) translateX(-9px);}
+  @keyframes floatUp{
+    0%{transform:translate(-50%,30vh) scale(0.6) rotate(45deg);opacity:0;}
+    10%{opacity:0.9;}
+    100%{transform:translate(-50%,-60vh) scale(1.12) rotate(45deg);opacity:0;}
+  }
+  header{display:flex;gap:18px;align-items:center;}
+  .rings{
+    width:86px;height:86px;
+    border-radius:50%;
+    background:conic-gradient(from 120deg, rgba(255,213,115,0.12), rgba(255,107,129,0.06));
+    display:grid;place-items:center;
+  }
+  .rings svg{width:68px;height:68px;}
+  h1{font-size:28px;margin:0;line-height:1.05}
+  h2{font-size:14px;margin:6px 0 0;color:#e6e6e6;font-weight:400}
+  .hero{display:flex;gap:32px;margin-top:26px;align-items:center;}
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    padding:22px;border-radius:14px;
+    box-shadow:0 8px 30px rgba(2,6,23,0.6);
+    flex:1;
+  }
+  .names{text-align:center;font-family:Georgia,"Times New Roman",serif;}
+  .names .big{font-size:48px;letter-spacing:2px;margin:6px 0 2px;color:var(--gold);}
+  .date{font-size:13px;color:#ffd;opacity:0.95;margin-top:6px;}
+  .story{margin-top:14px;font-size:15px;line-height:1.6;color:#e8e8e8;}
+  .cta{display:flex;gap:12px;margin-top:18px;align-items:center;justify-content:center;}
+  .btn{
+    background:linear-gradient(90deg,var(--accent),#ff9fb2);
+    color:#fff;border:none;padding:12px 18px;border-radius:12px;
+    font-weight:600;cursor:pointer;box-shadow:0 8px 24px rgba(255,107,129,0.14);
+    text-decoration:none;display:inline-flex;gap:10px;align-items:center;
+  }
+  footer{margin-top:20px;text-align:center;font-size:13px;color:#dcdcdc;}
+  @media(max-width:720px){
+    .hero{flex-direction:column;}
+    .names .big{font-size:36px;}
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div id="hearts-placeholder"></div>
+  <header>
+    <div class="rings">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="22" cy="32" r="13" stroke="#ffd166" stroke-width="3"/>
+        <circle cx="38" cy="28" r="13" stroke="#ff6b81" stroke-width="3"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Kashish <span>&</span> Krishi</h1>
+      <h2>Together forever — December 2027</h2>
+    </div>
+  </header>
+  <div class="hero">
+    <div class="card names">
+      <div class="big">Kashish ♥ Krishi</div>
+      <div class="date">Save the date — December, 2027</div>
+      <div class="story">
+        Two hearts, one story. From the first smile to the lifetime of shared morning coffees, laughter, and quiet promises — this page celebrates the moment Kashish and Krishi say "forever".
+      </div>
+      <div class="cta">
+        <a class="btn" href="mailto:kashish@example.com?subject=Congrats%20Kashish%20%26%20Krishi">💌 Send wishes</a>
+      </div>
+    </div>
+  </div>
+  <footer>
+    Made with ❤️ for Kashish & Krishi — December 2027
+  </footer>
+</div>
+<script>
+(function makeHearts(){
+  const ph=document.getElementById('hearts-placeholder');
+  for(let i=0;i<10;i++){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.style.left=(10+Math.random()*80)+'%';
+    h.style.top=(60+Math.random()*30)+'%';
+    h.style.animationDuration=(6+Math.random()*6)+'s';
+    h.style.opacity=(0.5+Math.random()*0.6);
+    h.style.transform='translate(-50%,30vh) rotate(45deg) scale('+(0.6+Math.random()*0.6)+')';
+    ph.appendChild(h);
+  }
+})();
+</script>
+</body>
+</html>
